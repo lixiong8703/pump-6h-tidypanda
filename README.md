@@ -92,8 +92,12 @@ finish at or below zero, which takes no paid place (only net
 PnL above 0 SOL is prize-eligible). Coins created before the
 final window have no CreateEvent and no creation-price baseline,
 so the main sleeve never enters them (guard trades are
-unaffected). A held coin whose curve completes has no sell path
-in this bot and stays held to the window's end. The dev profit
+unaffected). A held coin whose curve completes gets no sell
+order from this bot (the harness would reject it as
+`token_complete`); per the vendored shim, the harness itself
+closes the position, reported as a `_complete_` sell fill. This
+entry does not rely on whether such a harness close counts as a
+guardrail round trip. The dev profit
 depends on a few coins and does not survive doubled fees, as
 the concentration, interval and sensitivity numbers above show.
 

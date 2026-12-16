@@ -45,15 +45,21 @@ instead of re-firing every batch and paying transaction fees
 into the same wall — except a poison exit, which is urgent and
 bypasses that cooldown. Sells are queued before buys in every
 batch, so the 16-order cap truncates entries, never exits. A
-held coin whose curve completes (graduates) has no sell path
-here and stays held to the end; its round trip then does not
-count, which the guard margin below is sized to absorb.
+held coin whose curve completes (graduates) gets no sell order
+from this bot, since the harness would reject it as
+`token_complete`; per the vendored shim (`CompleteEvent`:
+positions in it are closed; harness closes arrive as sell fills
+with client_id `_complete_<n>`), the harness closes the
+position itself. Whether that harness close counts as a
+guardrail round trip is not asserted or relied on here; the
+guard margin below is sized to absorb it either way.
 
 ## Guard sleeve (the guardrail, at minimum bleed)
 
 0.012 SOL round trips, target 22 filled against a 20-coin
-guardrail, so a couple of failed transactions or completions
-still clear the bar. The schedule is anchored to the first
+guardrail, so a couple of failed transactions or harness-closed
+completions (whose round-trip counting is not relied on) still
+clear the bar. The schedule is anchored to the first
 batch slot: the first guard trade is due after 2000 slots and
 one more falls due every 700 slots, so the full set is due by
 about slot 16700 of a roughly 54000-slot window — early enough

@@ -33,11 +33,14 @@ import { runBot, LAMPORTS_PER_SOL } from './vendor/makefun-bot.ts';
 import type { Batch, BotState, OrderInput } from './vendor/makefun-bot.ts';
 
 // Main-sleeve gates. The reserve floor is the binding one on the dev
-// window shipped with this kit: sibling entries on the same template
-// found no fills at all with a 40-50 SOL floor, fills at 20 SOL, and
-// dev-positive neighbours at 15 and 25 SOL, so 20 SOL is a plateau
-// rather than a spike. The remaining gates keep the values those
-// scans validated; this entry re-checks them with grade-local.
+// window shipped with this kit. This entry's own neighbour check,
+// moving only this floor, graded 15 SOL at +0.006310220 SOL, the
+// chosen 20 SOL at +0.028818983 SOL, and 25 SOL at -0.019427253 SOL:
+// the low side stays positive but weaker, and the high side is a
+// cliff into loss, not a plateau. The remaining gates keep the
+// values a sibling entry's scan on the same dev dataset settled on;
+// this entry re-checked the set with grade-local, and the cliff is
+// disclosed in the README as dev-window overfitting risk.
 const MAIN_RESERVE_MIN = 20n * LAMPORTS_PER_SOL;
 const MAIN_PRICE_NUM = 3n; // spot must be at least 3/2 of creation price
 const MAIN_PRICE_DEN = 2n;
